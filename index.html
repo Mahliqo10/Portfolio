@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mahliqo Matkarimova — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1724;
+      --accent:linear-gradient(90deg,#7c3aed,#06b6d4);
+      --card:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                  linear-gradient(180deg,#0b1220,#071025 80%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      padding-bottom:60px;
+    }
+
+    .wrap{width:92%;max-width:1100px;margin:28px auto;}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px);
+      animation:fadeInDown .6s ease both;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:14px
+    }
+    .avatar{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 18px rgba(12,16,30,0.6);
+    }
+    h1{font-size:18px}
+    .subtitle{font-size:13px;color:rgba(230,238,248,0.8)}
+
+    nav a{color:rgba(230,238,248,0.85);text-decoration:none;margin-left:14px;font-weight:600;font-size:14px}
+    nav a.cta{background:linear-gradient(90deg,#7c3aed,#06b6d4);padding:8px 14px;border-radius:999px;color:#071025}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:26px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:14px;box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+
+    .intro h2{font-size:28px;margin-bottom:6px}
+    .intro p{color:rgba(230,238,248,0.8);margin-bottom:12px}
+
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:13px;color:#d6e7ff}
+
+    .profile-card{padding:24px;text-align:center}
+    .profile-pic{width:160px;height:160px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(180deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#041027}
+    .meta{color:rgba(230,238,248,0.85);font-size:14px;margin-top:8px}
+
+    /* Projects */
+    .projects{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);transition:transform .35s ease,box-shadow .35s ease}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    .project h3{font-size:16px;margin-bottom:6px}
+    .project p{font-size:13px;color:rgba(230,238,248,0.8)}
+    .project .tags{margin-top:10px}
+    .tag{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;margin-right:8px;font-size:12px}
+
+    /* Contact */
+    .contact{margin-top:26px;display:flex;gap:18px;align-items:center}
+    .contact .left{flex:1}
+    .contact form{display:flex;flex-direction:column;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:#eaf6ff;outline:none}
+    button{background:linear-gradient(90deg,#7c3aed,#06b6d4);padding:10px 14px;border-radius:999px;border:none;font-weight:700;cursor:pointer}
+
+    footer{margin-top:36px;padding:18px;text-align:center;color:rgba(230,238,248,0.65);font-size:13px}
+
+    /* Responsive */
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.profile-pic{width:120px;height:120px}}
+
+    /* Animations */
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    .float{animation:float 4s ease-in-out infinite}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">MM</div>
+        <div>
+          <h1>Mahliqo Matkarimova</h1>
+          <div class="subtitle">Al-Xorazmiy universiteti talabası — Frontend enthusiast</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Loyihalar</a>
+        <a href="#contact">Kontakt</a>
+        <a href="#" class="cta" id="downloadCv">CV yuklab olish</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card intro">
+        <h2>Salom! Men Mahliqo — web dizayn va frontend bilan shugʻullanaman.</h2>
+        <p>HTML, CSS va JavaScript yordamida responsiv va interaktiv web-sahifalar yarataman. Animatsiyalar va toza UI dizayniga alohida eʼtibor beraman.</p>
+
+        <div class="skills" style="margin-top:12px">
+          <div class="chip">HTML</div>
+          <div class="chip">CSS / Flexbox</div>
+          <div class="chip">JavaScript</div>
+          <div class="chip">Responsive</div>
+          <div class="chip">Animatsiya</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <a class="chip" id="hireBtn" style="cursor:pointer">+ Ishga olish</a>
+          <a class="chip" id="portfolioBtn" style="cursor:pointer">Portfolio ko‘rish</a>
+        </div>
+      </div>
+
+      <aside class="card profile-card">
+        <div class="profile-pic float">MM</div>
+        <div class="meta">Mahliqo Matkarimova</div>
+        <div class="meta" style="font-size:13px;margin-top:6px;opacity:0.9">Al-Xorazmiy talabasi</div>
+        <div style="margin-top:12px">
+          <a class="chip" style="text-decoration:none">Ansormed</a>
+          <a class="chip" style="text-decoration:none">Vizitka sayt</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" style="margin-top:22px">
+      <h2 style="margin-bottom:12px">Loyihalarim</h2>
+      <div class="projects">
+        <div class="project">
+          <h3>Ansormed — Vizitka web sayt</h3>
+          <p>Oddiy va tez yuklanadigan vizitka turi veb-sayt. Kontakt maʼlumotlari, xizmatlar va tezkor bogʻlanish formasi mavjud.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+
+        <div class="project">
+          <h3>Portfolio sahifalari</h3>
+          <p>Shaxsiy portfolio loyihalari — animatsiyalar, interaktiv kartochkalar va responsiv dizayn bilan.</p>
+          <div class="tags"><span class="tag">Design</span><span class="tag">Animations</span></div>
+        </div>
+
+        <div class="project">
+          <h3>Interaktiv demo</h3>
+          <p>JavaScript yordamida kichik interaktiv elementlar: modal, tabs va dinamik yuklash.</p>
+          <div class="tags"><span class="tag">JS</span><span class="tag">UX</span></div>
+        </div>
+
+        <div class="project">
+          <h3>Taʼlim loyihalari</h3>
+          <p>Al-Xorazmiy universitetidagi kurslar doirasida yaratilgan loyihalar va mashqlar.</p>
+          <div class="tags"><span class="tag">Study</span><span class="tag">Teamwork</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:26px">
+      <div class="contact">
+        <div class="left card">
+          <h3>Kontakt</h3>
+          <p style="color:rgba(230,238,248,0.8);margin-bottom:10px">Savol yoki hamkorlik uchun yozing — men imkon qadar tez javob beraman.</p>
+          <form id="contactForm">
+            <input type="text" id="name" placeholder="Ismingiz" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <textarea id="message" rows="4" placeholder="Xabaringiz" required></textarea>
+            <div style="display:flex;gap:10px;margin-top:8px;align-items:center">
+              <button type="submit">Yuborish</button>
+              <div style="font-size:13px;color:rgba(230,238,248,0.75)">yoki</div>
+              <a href="#" id="telegramLink" class="chip" style="text-decoration:none">Telegram</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="right card" style="width:320px;padding:18px">
+          <h4>Tez maʼlumot</h4>
+          <p style="font-size:13px;color:rgba(230,238,248,0.8)">Ism: Mahliqo Matkarimova<br>Hozirda: Al-Xorazmiy talabası<br>Loyihalar: Ansormed, vizitka web saytlar</p>
+
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="chip">HTML</a>
+            <a class="chip">CSS</a>
+            <a class="chip">JavaScript</a>
+            <a class="chip">Animatsiya</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2025 Mahliqo Matkarimova — Yaratuvchi: <a href="https://gptonline.ai/" target="_blank" style="color:#9ad6ff;text-decoration:none">GPTOnline.ai</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Small interactivity
+    document.getElementById('portfolioBtn').addEventListener('click', ()=>{document.getElementById('projects').scrollIntoView({behavior:'smooth'})});
+    document.getElementById('hireBtn').addEventListener('click', ()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'})});
+
+    document.getElementById('downloadCv').addEventListener('click', (e)=>{
+      e.preventDefault();
+      // create a dummy text CV and download
+      const cvContent = `Mahliqo Matkarimova
+Al-Xorazmiy universiteti talabası
+Loyihalar: Ansormed, Vizitka saytlar
+Skills: HTML, CSS, JavaScript`;
+      const blob = new Blob([cvContent], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Mahliqo_Matkarimova_CV.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      // here we just show a friendly animated confirmation
+      const btn = this.querySelector('button');
+      btn.textContent = 'Yuborilmoqda...';
+      btn.disabled = true;
+      setTimeout(()=>{
+        btn.textContent = 'Yuborildi ✓';
+        btn.style.background = 'linear-gradient(90deg,#10b981,#06b6d4)';
+      },900);
+      setTimeout(()=>{btn.textContent='Yuborish';btn.disabled=false;btn.style.background='linear-gradient(90deg,#7c3aed,#06b6d4)';},2000);
+      console.log('Form submitted (demo):', {name,email,msg});
+    });
+
+    // Telegram link placeholder
+    document.getElementById('telegramLink').addEventListener('click',(e)=>{e.preventDefault();alert('Telegram: @your_username (qo`shimcha sozlash kerak)')});
+  </script>
+</body>
+</html>
